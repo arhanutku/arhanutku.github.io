@@ -10,8 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arhanutku.github.io/">
 <meta property="og:image" content="https://arhanutku.github.io/img/card.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="672">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pixel-art beach at dusk with a crashed spaceship, a small character and a sign reading The hidden chamber">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1a1242">
@@ -30,7 +30,7 @@
   </nav>
   <div class="intro">
     <h1>Arhan B. Utku</h1>
-    <p>I study Computer Science at Queen’s University, specializing in cybersecurity. I’ve been building the same space game since 2023, and you’re standing in it.</p>
+    <p>Second-year Computer Science student at Queen’s University, specializing in cybersecurity. This beach is from a game I built in Java.</p>
     <p class="links"><a class="btn" href="https://github.com/arhanutku">GitHub</a><a class="btn" href="https://www.linkedin.com/in/arhan-utku-b26262385">LinkedIn</a></p>
   </div>
   <a class="sign" href="#chamber">The hidden chamber</a>
@@ -39,7 +39,8 @@
   <a class="sign" href="#sudoku">The Sudoku</a>
   <a class="sign" href="#team">Team work</a>
   <a class="sign" href="#contact">Say hello</a>
-  <div class="pad"><button data-walk="-1" aria-label="Walk left">◀</button><span>Walk with the arrows, or tap the sand</span><button data-walk="1" aria-label="Walk right">▶</button></div>
+  <p id="hint"><span><b class="keys"><kbd>←</kbd><kbd>→</kbd> Walk to explore</b><b class="taps">Tap <kbd>▶</kbd> to explore</b></span></p>
+  <div class="pad"><button data-walk="-1" aria-label="Walk left">◀</button><span aria-hidden="true">Walk</span><button data-walk="1" aria-label="Walk right">▶</button></div>
   <button id="go" class="btn hot" hidden></button>
 </header>
 
@@ -47,18 +48,18 @@
 <section id="facts" class="band lilac">
   <h2>If you have 30 seconds</h2>
   <dl>
-    <div><dt>Studying</dt><dd>Bachelor of Science in Computer Science, specializing in cybersecurity. Queen’s University, 2025 to 2029, second year.</dd></div>
-    <div><dt>Programming</dt><dd>Java and Python first. C, HTML and CSS, and JavaScript after that.</dd></div>
+    <div><dt>Studying</dt><dd>BSc Computer Science (cybersecurity), Queen’s University, 2025 to 2029.</dd></div>
+    <div><dt>Programming</dt><dd>Java and Python, then C, HTML and CSS.</dd></div>
     <div><dt>Tools</dt><dd>Git, Flask, pytest, Playwright, Docker, GitHub Actions, pandas, scikit-learn.</dd></div>
-    <div><dt>Biggest build</dt><dd>Space Survivor 2, a Java role-playing game: 60 source files, 12,670 lines, no game engine.</dd></div>
-    <div><dt>Team work</dt><dd>A tested Flask API in a course team, a 2026 hackathon app, and a networked card game.</dd></div>
-    <div><dt>Spoken languages</dt><dd>English (native or bilingual), Turkish (full professional) and French (limited working).</dd></div>
+    <div><dt>Biggest build</dt><dd>Space Survivor 2, a Java role-playing game. 12,670 lines, no game engine.</dd></div>
+    <div><dt>Team work</dt><dd>A tested Flask API, a hackathon app and a networked card game.</dd></div>
+    <div><dt>Spoken languages</dt><dd>English and Turkish, plus some French.</dd></div>
   </dl>
 </section>
 
 <section id="chamber" class="band cave">
   <div class="split head"><h2>Light all four lamps</h2>
-  <p>This is the secret room from Space Survivor 2. Each lamp lights when an odd number of the levers wired to it are pulled. There are 16 ways to set the levers, and one of them works.</p></div>
+  <p>A secret room from Space Survivor 2. Each lamp lights when an odd number of its levers are pulled. Only one of the 16 settings lights all four.</p></div>
   <div id="room">
     <canvas id="roomcv" role="img" aria-label="A dark chamber with four wall lamps, four levers and a purple spirit inside a blue force field"></canvas>
     <button class="lever" aria-pressed="false" aria-label="Lever 1"><span>1</span></button>
@@ -67,7 +68,7 @@
     <button class="lever" aria-pressed="false" aria-label="Lever 4"><span>4</span></button>
     <div id="parry" hidden><i class="now"></i><i class="late"></i><b id="pfill"></b></div>
   </div>
-  <div class="row"><p id="say" role="status">0 of 4 lamps lit.</p>
+  <div class="row"><p id="say" role="status">Pull a lever. 0 of 4 lamps lit.</p>
     <button id="act" class="btn hot" hidden>Fight it</button><button id="again" class="btn line" hidden>Play again</button>
     <button id="wire" class="btn line" aria-pressed="false">Show the wiring</button><button id="solve" class="btn line">Solve it for me</button></div>
   <details><summary>See the Java behind the lamps</summary>
@@ -87,97 +88,91 @@ Runnable updateLights = () -&gt; {
         boss.dormant = false;
     }
 };</code></pre>
-  <p>The version above is a JavaScript port with the same wiring. The parry bar uses the game’s own timing: a 2.4 second wind-up, a 0.65 second window, and a 0.18 second dead zone at the end.</p></details>
+  <p>The room above uses the game’s own wiring and parry timing.</p></details>
 </section>
 
 <section id="survivor" class="band sand">
   <div class="split head"><h2>One game, built twice</h2>
-  <p>The first Space Survivor was a Python text adventure I published in July 2023. In 2026 I started over in Java. The three player classes made the trip: Star-Ranger, Spirit-Guard and Cosmic-Shadow.</p></div>
+  <p>In 2023 I published a text adventure in Python. In 2026 I rebuilt it from scratch in Java.</p></div>
   <div class="then">
-    <figure><img src="img/2023-crashedship.webp" width="512" height="512" loading="lazy" alt="A crashed spaceship on a desert planet at sunset"><figcaption>2023: the opening scene. The pictures came from Bing’s AI image generator.</figcaption></figure>
+    <figure><img src="img/2023-crashedship.webp" width="512" height="512" loading="lazy" alt="A crashed spaceship on a desert planet at sunset"><figcaption>The 2023 opening scene. Art from Bing’s AI image generator.</figcaption></figure>
     <div class="vs scroll"><table class="cmp">
       <thead><tr><td></td><th scope="col">Space Survivor, 2023</th><th scope="col">Space Survivor 2, 2026</th></tr></thead>
       <tbody>
-      <tr><th scope="row">Built with</th><td>Python and turtle graphics</td><td>Java and Swing, no engine</td></tr>
+      <tr><th scope="row">Built with</th><td>Python, turtle graphics</td><td>Java and Swing, no engine</td></tr>
       <tr><th scope="row">Size</th><td>2,339 lines</td><td>12,670 lines in 60 files</td></tr>
-      <tr><th scope="row">World</th><td>Pictures and text, moved through by key press</td><td>Tile maps in 3 by 3 zone grids, with a camera and lighting</td></tr>
-      <tr><th scope="row">Combat</th><td>Pick an attack from a menu</td><td>Timed parries, aimed shots, five kinds of battle</td></tr>
-      <tr><th scope="row">Visuals</th><td>One image per location</td><td>Every sprite drawn in code</td></tr>
+      <tr><th scope="row">Combat</th><td>Attacks picked from a menu</td><td>Timed parries, aimed shots, five battle types</td></tr>
+      <tr><th scope="row">Visuals</th><td>One image per location</td><td>Tile maps, camera, lighting, sprites drawn in code</td></tr>
       </tbody></table>
-      <p><a href="https://github.com/arhanutku/spacesurvivor">Read the 2023 source on GitHub</a></p></div>
+      <p><a href="https://github.com/arhanutku/spacesurvivor">2023 source on GitHub</a></p></div>
   </div>
   <div class="viewer pullable">
     <img id="shot" src="img/chase.webp" width="800" height="450" loading="lazy" alt="Three-lane corridor with a spider-like boss at the far end throwing webs at the player">
     <div><div class="tabs" role="group" aria-label="Screens from Space Survivor 2">
       <button data-shot="chase" aria-pressed="true">The chase</button><button data-shot="spirit" aria-pressed="false">Shadow Spirit</button><button data-shot="beach" aria-pressed="false">Beach</button><button data-shot="cave" aria-pressed="false">Mushroom Cave</button><button data-shot="outskirts" aria-pressed="false">City Outskirts</button></div>
-    <p id="shotcap">The Spider Snail’s last stand. Beat its health bar and the turn-based fight turns into a three-lane chase in fake 3D. Captured from the game itself.</p></div>
+    <p id="shotcap">Beat the Spider Snail and the fight becomes a three-lane chase. Real game footage.</p></div>
   </div>
 </section>
 
 <section id="library" class="band lilac">
-  <div class="split head"><h2>Finding an author by halves</h2>
-  <p>My library app sorts its books by author with a merge sort, then runs two binary searches: one for where an author starts, one for where they end. Pick an author and watch it look.</p></div>
+  <div class="split head"><h2>Binary search on a bookshelf</h2>
+  <p>My Python library app sorts books with merge sort, then finds an author with two binary searches. Pick an author and watch.</p></div>
   <div id="shelf" class="shelf" aria-hidden="true"></div>
-  <div class="row"><label for="author">Author</label><select id="author"></select><button id="find" class="btn">Find their books</button><p id="shelfsay" role="status">22 books, sorted by author.</p></div>
-  <p class="links"><a href="https://huggingface.co/spaces/Arhan-U/Library_App">Open the real app on Hugging Face</a> <a href="https://github.com/arhanutku/Library-App">Read the Python source</a></p>
+  <div class="row"><label for="author">Author</label><select id="author"></select><button id="find" class="btn">Find books</button><p id="shelfsay" role="status">22 books, sorted by author.</p></div>
+  <p class="links"><a href="https://huggingface.co/spaces/Arhan-U/Library_App">Open the app</a> <a href="https://github.com/arhanutku/Library-App">Source on GitHub</a></p>
 </section>
 
 <section id="sudoku" class="band violet">
   <div class="split head"><h2>Solving Sudoku without guessing</h2>
-  <p>For my logic course I wrote an essay on why SAT solvers finish Sudokus in milliseconds. The answer is that they mostly reason, and how much they can reason depends on how you write down the rules. Here is one 17-clue puzzle under three sets of rules.</p></div>
+  <p>I wrote a logic course essay on why SAT solvers finish Sudokus in milliseconds. The way you write the rules decides how much they can deduce. Same puzzle, three sets of rules:</p></div>
   <div class="su">
     <div><div id="board" role="img" aria-label="A Sudoku board with 17 clues"></div></div>
     <div class="modes">
-      <button data-mode="0" aria-pressed="true"><span>Basic rules</span><b></b><em><i></i></em><small>Every cell has a digit, and no unit repeats one.</small></button>
-      <button data-mode="1" aria-pressed="false"><span>Plus redundant rules</span><b></b><em><i></i></em><small>Adds “every digit appears somewhere in every unit”. It says nothing new, but the solver can now see it.</small></button>
-      <button data-mode="2" aria-pressed="false"><span>Plus one step of what-if</span><b></b><em><i></i></em><small>Suppose a digit. If that breaks the puzzle, cross it out.</small></button>
-      <p id="sudokusay" role="status">Pick a rule set to watch how far it gets.</p>
+      <button data-mode="0" aria-pressed="true"><span>Basic rules</span><b></b><em><i></i></em><small>Every cell has a digit, with no repeats.</small></button>
+      <button data-mode="1" aria-pressed="false"><span>Plus redundant rules</span><b></b><em><i></i></em><small>Every digit appears in each row, column and box. Nothing new, but now the solver can use it.</small></button>
+      <button data-mode="2" aria-pressed="false"><span>Plus one step of what-if</span><b></b><em><i></i></em><small>Try a digit. If it breaks the puzzle, cross it out.</small></button>
+      <p id="sudokusay" role="status">Pick a rule set and watch.</p>
       <div class="row"><button id="sstep" class="btn">One step</button><button id="sreset" class="btn line">Start over</button></div>
-      <p class="src">Lynce and Ouaknine tested this on 24,260 hard puzzles in 2006. The three rule sets solved 0%, 47% and 100% of them.</p>
+      <p class="src">On 24,260 hard puzzles, these rules solved 0%, 47% and 100% (Lynce and Ouaknine, 2006).</p>
     </div>
   </div>
 </section>
 
 <section id="team" class="band white">
-  <h2>Working with other people</h2>
-  <article><h3>Equipment rental system</h3><div><p>A Flask API and web interface for lending out equipment, built in a team for my software quality course. I wrote the rented and overdue reports, fixed the rental lookup filter, and set up the GitHub Actions run that fails if test coverage drops below 90%.</p>
-    <p>I also wrote 50 of the project’s tests, from API checks to Playwright tests that click through the site in a real browser.</p><p><a href="https://github.com/MasonZhang84/CISC-327-227-Project">See the repository</a></p></div>
+  <h2>Team work</h2>
+  <article><h3>Equipment rental system</h3><div><p>A Flask app for lending out equipment, built for my software quality course. I wrote the rented and overdue reports, 50 of the tests, and the GitHub Actions check that fails below 90% coverage.</p><p><a href="https://github.com/MasonZhang84/CISC-327-227-Project">Source on GitHub</a></p></div>
     <p class="big"><b>100%</b> line coverage from the API tests. Flask, pytest, Playwright, Docker, GitHub Actions.</p></article>
-  <article><h3>Infrastructure Reporter</h3><div><p>A KingHacks 2026 project: photograph a problem on a city street, and the app attaches your location and files a report. The team built the camera app in Flutter. I wrote a Python client that fills in missing report fields and sends the report to the server over a TCP socket.</p></div>
-    <p class="big">Flutter, Python, sockets. January 2026.</p></article>
-  <article><h3>Crazy Eights over a network</h3><div><p>A two-player card game between two computers, written in Python with one partner. It uses plain sockets and passes the whole game state back and forth as JSON after every turn.</p></div>
-    <p class="big">Python standard library only. June 2025.</p></article>
+  <article><h3>Infrastructure Reporter</h3><div><p>Photograph a street problem and the app reports it with your location. I wrote the Python client that fills in missing details and sends each report to the server.</p></div>
+    <p class="big">KingHacks, January 2026. Flutter, Python, sockets.</p></article>
+  <article><h3>Crazy Eights over a network</h3><div><p>A two-player card game between two computers, built with a partner. Each turn sends the game state as JSON over plain sockets.</p></div>
+    <p class="big">June 2025. Python standard library only.</p></article>
 </section>
 
 <section id="map" class="band blue">
   <h2>The route so far</h2>
   <ol id="route">
-    <li class="t-sand"><time>Oct 2022</time><b>Learning Java</b><p>My oldest saved program prints “I am learning Java. It is awesome!”</p></li>
+    <li class="t-sand"><time>Oct 2022</time><b>Learning Java</b><p>Oldest saved program: “I am learning Java. It is awesome!”</p></li>
     <li class="t-sand"><time>Jul 2023</time><b>Space Survivor</b><p>First game on GitHub.</p></li>
-    <li class="t-sand"><time>Jan 2024</time><b>Bejeweled in Java</b><p>With saved games.</p></li>
-    <li class="t-grass"><time>Feb 2024</time><b>Canadian Computing Competition</b><p>Contest problems, solved in Java.</p></li>
-    <li class="t-grass"><time>Jun 2024</time><b>Library database</b><p>Loans and late fees, with different rules for students and teachers.</p></li>
-    <li class="t-grass"><time>Jun 2025</time><b>Networked Crazy Eights</b><p>Two players, two computers, one socket.</p></li>
+    <li class="t-grass"><time>Feb 2024</time><b>Canadian Computing Competition</b><p>Contest problems in Java.</p></li>
+    <li class="t-grass"><time>Jun 2024</time><b>Library database</b><p>Loans and late fees, in Java.</p></li>
     <li class="t-violet"><time>Sep 2025</time><b>Queen’s University</b><p>Computer Science.</p></li>
-    <li class="t-violet"><time>Dec 2025</time><b>Library app</b><p>Live on Hugging Face.</p></li>
-    <li class="t-violet"><time>Jan 2026</time><b>KingHacks</b><p>A city street reporter, built with a team.</p></li>
-    <li class="t-cave"><time>Jun 2026</time><b>Space Survivor 2</b><p>Two new bosses, Force abilities and the hidden chamber.</p></li>
-    <li class="t-cave"><time>Dec 2026</time><b>Rental system</b><p>In Docker, tested in a real browser.</p></li>
+    <li class="t-violet"><time>Jan 2026</time><b>KingHacks</b><p>A street problem reporter.</p></li>
+    <li class="t-cave"><time>Jun 2026</time><b>Space Survivor 2</b><p>The game on this page.</p></li>
     <li class="t-next"><time>Next</time><b>Your team?</b><p><a href="#contact">Say hello</a></p></li>
   </ol>
 </section>
 
 <section id="off" class="band sand">
   <div class="split"><h2>Off the clock</h2>
-  <div><p class="lead">Video games and movies, mostly. On my desktop right now: Satisfactory, Civilization VI, Terraria, The Witcher 3, Dave the Diver, Bloons TD 6 and Star Wars: Empire at War.</p>
-  <p>My favourite colours are blue and purple. You may have noticed.</p></div></div>
+  <div><p class="lead">Games and movies. Installed right now: Satisfactory, Civilization VI, Terraria, The Witcher 3, Dave the Diver, Bloons TD 6 and Star Wars: Empire at War.</p>
+  <p>Favourite colours: blue and purple. You may have noticed.</p></div></div>
 </section>
 </main>
 
 <footer id="contact" class="band cave">
   <h2>Say hello</h2>
-  <p class="lead">I’m applying for jobs now. If something here caught your eye, get in touch.</p>
-  <p class="links"><a class="btn hot" href="mailto:arhanutku@gmail.com">arhanutku@gmail.com</a><a class="btn line" href="https://www.linkedin.com/in/arhan-utku-b26262385">Message me on LinkedIn</a><a class="btn line" href="https://github.com/arhanutku">Browse my GitHub</a><a class="btn line" href="#beach">Back to the beach</a></p>
+  <p class="lead">I’m looking for work. If something caught your eye, email me.</p>
+  <p class="links"><a class="btn hot" href="mailto:arhanutku@gmail.com">arhanutku@gmail.com</a><a class="btn line" href="https://www.linkedin.com/in/arhan-utku-b26262385">LinkedIn</a><a class="btn line" href="https://github.com/arhanutku">GitHub</a><a class="btn line" href="#beach">Back to the beach</a></p>
 </footer>
 
 <button id="force" class="btn hot" hidden>Force Pull</button>

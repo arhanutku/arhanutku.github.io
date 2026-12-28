@@ -25,7 +25,9 @@
 
   // Star-Ranger, front view and walking side view (32 x 32)
   const SKIN = rgb(205, 160, 110), HAIR = rgb(72, 44, 16), COAT = rgb(125, 80, 36), SHIRT = rgb(235, 235, 235),
-    PANT = rgb(50, 50, 62), BOOT = rgb(40, 28, 14), BELT = rgb(75, 50, 22), EYE = rgb(38, 26, 14);
+    PANT = rgb(50, 50, 62), BOOT = rgb(40, 28, 14), BELT = rgb(75, 50, 22), EYE = rgb(38, 26, 14), EAR = rgb(178, 132, 86);
+  // Side-view hair, one [x, width] per row from the crown down: follows the skull, fringe over the brow, tapered nape
+  const CUT = [[15, 7], [14, 9], [13, 11], [12, 12], [12, 8], [12, 6], [12, 5], [12, 5], [12, 4], [13, 3]];
   function ranger(g, x, y, face, step = 0) {
     x = Math.round(x); y = Math.round(y);
     if (!face) {
@@ -45,7 +47,8 @@
     R(g, x + 16 + s, y + 18, 6, 9, PANT); R(g, x + 16 + s, y + 26, 8, 6, BOOT);
     y -= bob;
     R(g, x + 22 - s, y + 9, 4, 9, COAT); R(g, x + 14, y + 6, 5, 3, SKIN);
-    oval(g, x + 12, y + 1, 13, 11, SKIN); R(g, x + 12, y + 1, 8, 5, HAIR); R(g, x + 21, y + 5, 2, 2, EYE);
+    oval(g, x + 12, y + 1, 13, 11, SKIN); CUT.forEach(([hx, w], i) => R(g, x + hx, y + i, w, 1, HAIR));
+    R(g, x + 17, y + 6, 2, 2, EAR); R(g, x + 21, y + 5, 2, 2, EYE);
     g.restore();
   }
   function crab(g, x, y, t = 0) {

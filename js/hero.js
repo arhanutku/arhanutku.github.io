@@ -1,10 +1,11 @@
 // The beach: a dithered, parallax pixel scene you can walk through.
 (function () {
   const S = window.Sprites, stage = document.getElementById('beach'), cv = document.getElementById('scene'), g = cv.getContext('2d');
-  const signs = [...stage.querySelectorAll('.sign')], go = document.getElementById('go'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const signs = [...stage.querySelectorAll('.sign')], go = document.getElementById('go'), hint = document.getElementById('hint'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(hover: none), (pointer: coarse)').matches;
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + .5) / 16);
   const SKY = [[26, 18, 66], [40, 28, 104], [58, 42, 146], [84, 66, 186], [120, 100, 216], [162, 140, 232], [206, 176, 236], [240, 204, 220], [250, 224, 190]];
-  let W, H, P, ground, sky, far, near, WORLD, x = 0, cam = 0, face = 0, step = 0, dir = 0, target = null, t = 0, last = 0, seen = true;
+  go.textContent = touch ? 'Take a look' : 'Take a look (Z)';
+  let W, H, P, ground, sky, far, near, WORLD, x = 0, cam = 0, face = 0, step = 0, dir = 0, target = null, walked = 0, t = 0, last = 0, seen = true;
   const make = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, w); c.height = Math.max(1, h); return c; };
   const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 
@@ -57,7 +58,7 @@
   function build() {
     const b = stage.getBoundingClientRect(); P = b.width > 1500 ? 4 : b.width > 640 ? 3 : 2;
     W = Math.ceil(b.width / P); H = Math.ceil(b.height / P); cv.width = W; cv.height = H; g.imageSmoothingEnabled = false;
-    WORLD = Math.max(W * 1.6, 1120); ground = H - Math.round(Math.min(46, H * .17));
+    WORLD = Math.max(W * 1.6, 1120); ground = H - Math.round(Math.min(P === 2 ? 58 : 46, H * .19));
     const hz = ground - Math.round(H * .11);
     sky = make(W, H); dither(sky, 0, hz, SKY);
     const q = sky.getContext('2d'), r = rnd(77);
@@ -84,6 +85,7 @@
     [[.33, 24, 0], [.52, 34, 2], [.72, 20, 4]].forEach(([f, a, o]) => S.crab(g, WORLD * f + Math.sin(t * .5 + o) * a - c, ground + 12 + o, calm ? 0 : t));
     const sy = ground - 20;
     S.oval(g, x - c - 11, sy + 28, 22, 6, 'rgba(70,40,60,.35)'); S.ranger(g, x - c - 16, sy, face, step);
+    if (!hint.hidden) { const b = hint.offsetWidth / 2 + 10, hx = Math.max(b, Math.min(W * P - b, (x - c) * P)); hint.style.transform = `translate(${hx}px, ${(sy - 5) * P}px) translate(-50%,-100%)`; hint.style.setProperty('--tip', `${(x - c) * P - hx}px`); }
     let nearSign = null;
     signs.forEach(s => {
       const px = s.wx - c; S.rect(g, px - 1, ground - 24, 3, 30, '#4b2f22'); S.rect(g, px - 1, ground - 24, 1, 30, '#7a5236');
@@ -92,13 +94,14 @@
       if (Math.abs(s.wx - x) < 20) nearSign = s;
     });
     signs.forEach(s => s.classList.toggle('near', s === nearSign));
-    go.hidden = !nearSign; if (nearSign && go.dataset.to !== nearSign.hash) { go.dataset.to = nearSign.hash; go.textContent = `Go to ${nearSign.textContent.toLowerCase()} (Z)`; }
+    go.hidden = !nearSign; if (nearSign && go.dataset.to !== nearSign.hash) { go.dataset.to = nearSign.hash; go.setAttribute('aria-label', `Go to: ${nearSign.textContent}`); }
+    if (nearSign) { const b = go.offsetWidth / 2 + 10; go.style.transform = `translate(${Math.max(b, Math.min(W * P - b, (nearSign.wx - c) * P))}px, ${(ground - 24) * P - nearSign.offsetHeight - 8}px) translate(-50%,-100%)`; }
   }
   function loop(now) {
     const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; t += dt;
     if (seen) {
       let d = dir; if (!d && target !== null) { d = Math.sign(target - x); if (Math.abs(target - x) < 3) { target = null; d = 0; } }
-      if (d) { x = Math.max(12, Math.min(WORLD - 60, x + d * 112 * dt)); face = d; step += dt * 11; } else { step = 0; }
+      if (d) { x = Math.max(12, Math.min(WORLD - 60, x + d * 112 * dt)); face = d; step += dt * 11; if (!hint.hidden && (walked += dt) > .7) hint.hidden = true; } else { step = 0; }
       if (!calm || d || loop.d) draw(); loop.d = d;
     }
     requestAnimationFrame(loop);

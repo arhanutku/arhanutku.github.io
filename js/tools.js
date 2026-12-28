@@ -4,11 +4,11 @@
 
   // ---- Space Survivor 2 screens
   const shots = {
-    chase: ['img/chase.webp', 'The Spider Snail’s last stand. Beat its health bar and the turn-based fight turns into a three-lane chase in fake 3D. Captured from the game itself.', 'Three-lane corridor with a spider-like boss at the far end throwing webs at the player'],
-    spirit: ['img/spirit.webp', 'Shadow Spirit, 250 HP. In Spirit Mode it shrugs off the blaster and lightsaber, and only Force attacks land.', 'Battle screen with the player facing a glowing purple spirit'],
-    beach: ['img/beach.webp', 'The crash site. Every location is a 3 by 3 grid of zones, and walking off an edge loads the neighbour.', 'Top-down beach with the player, two crabs and a wrecked ship'],
-    cave: ['img/cave.webp', 'Mushroom Cave. Darkness covers the zone, and anything that glows cuts a hole in it. The orange wedge is a bat’s field of view.', 'Dark cave lit by circles around mushrooms and the player'],
-    outskirts: ['img/outskirts.webp', 'City Outskirts. The Enforcer patrols the road. The cracked wall on the left breaks if you Force Push it, and leads to the hidden chamber above.', 'Grassy outskirts with trees, a road, an armoured enemy and a cracked wall']
+    chase: ['img/chase.webp', 'Beat the Spider Snail and the fight becomes a three-lane chase. Real game footage.', 'Three-lane corridor with a spider-like boss at the far end throwing webs at the player'],
+    spirit: ['img/spirit.webp', 'A 250 HP boss. In Spirit Mode, only Force attacks land.', 'Battle screen with the player facing a glowing purple spirit'],
+    beach: ['img/beach.webp', 'The crash site. Walk off an edge and the next zone loads.', 'Top-down beach with the player, two crabs and a wrecked ship'],
+    cave: ['img/cave.webp', 'Anything that glows cuts through the dark. The orange wedge is what a bat can see.', 'Dark cave lit by circles around mushrooms and the player'],
+    outskirts: ['img/outskirts.webp', 'Force Push the cracked wall on the left to find the hidden chamber.', 'Grassy outskirts with trees, a road, an armoured enemy and a cracked wall']
   };
   const im = $('shot'), cap = $('shotcap'), tabs = [...document.querySelectorAll('[data-shot]')];
   const show = k => { const s = shots[k]; im.src = k === 'chase' && calm ? 'img/chase-still.webp' : s[0]; im.alt = s[2]; cap.textContent = s[1]; tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.shot === k)); };
@@ -40,7 +40,7 @@
     }
     const a = await bound(false); if (id !== run) return; const b = await bound(true); if (id !== run) return;
     sp.forEach((e, i) => { e.className = 'spine ' + (i >= a && i < b ? 'hit' : 'out'); });
-    out.textContent = `${pick.value}: ${BOOKS.slice(a, b).map(x => x.t).join(', ')}. ${looks} looks to find where the author starts and ends.`;
+    out.textContent = `${pick.value}: ${BOOKS.slice(a, b).map(x => x.t).join(', ')}. Found in ${looks} looks.`;
   }
   $('find').addEventListener('click', search); pick.addEventListener('change', search);
 
@@ -56,7 +56,7 @@
   function one(quiet) {
     const r = RUNS[mode]; cells.forEach(e => e.classList.remove('new', 'why', 'no'));
     if (at >= r.steps.length) {
-      clearInterval(timer); ssay.textContent = !r.left ? 'Solved. Every digit was forced, and nothing was guessed.' : at === 0 ? 'Stuck before the first move. No empty cell is down to a single digit, so this encoding has nothing to go on.' : `Stuck after ${at} cells. No single rule forces the next digit.`; return false;
+      clearInterval(timer); ssay.textContent = !r.left ? 'Solved. Every digit was forced.' : at === 0 ? 'Stuck before the first move. No cell is down to one digit.' : `Stuck after ${at} cells. No single rule forces the next digit.`; return false;
     }
     const s = r.steps[at++], e = cells[s.c];
     if (s.why === 'failed') { e.classList.add('no'); ssay.textContent = `Suppose ${where(s.c)} is ${s.d}. That leads to a contradiction, so cross out ${s.d}.`; }
@@ -64,5 +64,5 @@
     return true;
   }
   function play() { clearInterval(timer); if (calm) { while (one(true)); return; } if (one()) timer = setInterval(() => one(), 260); }
-  $('sstep').addEventListener('click', () => { clearInterval(timer); one(); }); $('sreset').addEventListener('click', () => { reset(); ssay.textContent = 'Pick a rule set to watch how far it gets.'; }); mark();
+  $('sstep').addEventListener('click', () => { clearInterval(timer); one(); }); $('sreset').addEventListener('click', () => { reset(); ssay.textContent = 'Pick a rule set and watch.'; }); mark();
 }

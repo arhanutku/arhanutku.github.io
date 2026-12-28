@@ -17,12 +17,12 @@
     if (n === 4) { mode = 'open'; btns.forEach(b => b.disabled = true); solve.hidden = true; setTimeout(() => { mode = 'awake'; text('The Shadow Spirit wakes up.'); act.textContent = 'Fight it'; act.hidden = false; }, 1100); }
     draw();
   }
-  function round() { mode = 'parry'; timer = TOTAL; lock = hold = 0; result = ''; bar.hidden = false; act.textContent = 'Parry (Z)'; act.hidden = false; text(`Attack ${wins + 1} of ${ROUNDS}. Press Z, or tap Parry, while the bar is in the yellow.`); }
+  function round() { mode = 'parry'; timer = TOTAL; lock = hold = 0; result = ''; bar.hidden = false; act.textContent = 'Parry (Z)'; act.hidden = false; text(`Attack ${wins + 1} of ${ROUNDS}. Press Z or Parry when the bar turns yellow.`); }
   function parry() {
     if (mode !== 'parry' || result || lock > 0) return;
     if (timer <= DEAD) { result = 'late'; hold = HOLD; text('Too close!'); }
     else if (timer <= WINDOW) { result = 'hit'; hold = HOLD; hurt = .35; wins++; text('Parry!'); }
-    else { lock = RETRY; text('Too early! Locked out for two seconds, like in the game.'); }
+    else { lock = RETRY; text('Too early! Locked out for two seconds.'); }
   }
   function tick(dt) {
     t += dt; hurt = Math.max(0, hurt - dt); if (mode === 'open') k = Math.max(0, k - dt / .9);
@@ -31,8 +31,8 @@
     timer -= dt; if (lock > 0) lock -= dt; if (timer <= 0) { result = 'late'; hold = HOLD; text('Hit! The Spirit tries again.'); }
     fill.style.width = Math.min(100, (1 - timer / TOTAL) * 100) + '%'; bar.dataset.z = timer <= DEAD ? 'late' : timer <= WINDOW ? 'now' : 'wait';
   }
-  function win() { mode = 'won'; bar.hidden = act.hidden = true; again.hidden = false; force.hidden = false; force.classList.add('fresh'); text('Shadow Spirit defeated. You unlocked Force Pull: the button in the corner now works on this whole page.'); }
-  function reset() { on = [0, 0, 0, 0]; mode = 'puzzle'; k = 1; wins = 0; btns.forEach(b => { b.disabled = false; b.setAttribute('aria-pressed', 'false'); }); again.hidden = act.hidden = bar.hidden = true; solve.hidden = false; text('0 of 4 lamps lit.'); draw(); }
+  function win() { mode = 'won'; bar.hidden = act.hidden = true; again.hidden = false; force.hidden = false; force.classList.add('fresh'); text('Spirit defeated. You unlocked Force Pull. Try the button in the corner.'); }
+  function reset() { on = [0, 0, 0, 0]; mode = 'puzzle'; k = 1; wins = 0; btns.forEach(b => { b.disabled = false; b.setAttribute('aria-pressed', 'false'); }); again.hidden = act.hidden = bar.hidden = true; solve.hidden = false; text('Pull a lever. 0 of 4 lamps lit.'); draw(); }
   function draw() {
     if (!W) return; g.fillStyle = '#150e22'; g.fillRect(0, 0, W, H);
     for (let y = 0; y < H; y += 32) for (let x = 0; x < W; x += 32) if ((x + y) / 32 % 2) S.rect(g, x, y, 32, 32, '#1a122a');
